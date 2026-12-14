@@ -19,8 +19,16 @@ test("local Test Lab serves UI, rejects arbitrary content, persists only sanitiz
   assert.equal(helper.status,200);
   assert.match(helper.headers.get("content-type"),/text\/javascript/);
   assert.match(await helper.text(),/export function recoveryGuidance/);
+  for (const [icon,type] of [["/brand-logo.png","image/png"],["/favicon-16.png","image/png"],["/favicon-32.png","image/png"],["/apple-touch-icon.png","image/png"],["/favicon.ico","image/x-icon"]]) {
+    const image=await fetch(root+icon);
+    assert.equal(image.status,200,icon);
+    assert.equal(image.headers.get("content-type"),type,icon);
+    assert.ok((await image.arrayBuffer()).byteLength>0,icon);
+  }
   const arbitrary=await fetch(root+"/modules/not-approved.mjs");
   assert.equal(arbitrary.status,404);
+  const otherImage=await fetch(root+"/docs/brand/full-logo-512.png");
+  assert.equal(otherImage.status,404);
   const blocked=await fetch(root+"/api/diagnostics",{
     method:"POST",headers:{"Content-Type":"application/json","Origin":"https://evil.test"},
     body:JSON.stringify({traceId:"testing",stage:"finished"})
