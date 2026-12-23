@@ -8,11 +8,14 @@ The existing [GS Pen Test Lab](https://gs-pen-test-lab.goofyspook.chatgpt.site) 
 | Independently reviewed pull request head | `671973ed3d7122d0a35875c1edc3a38dd8ef8a7b` |
 | Identical GitHub and Sites source tree | `65fa9529a1f49442a666065cf560716da7476058` |
 | Sites source commit | `cb6df23c6c1d54d3bab313d272d1d5a8b69cbc48` |
-| Archive SHA-256 | `c62affa6ace0ad3abe642fbaa4c5b3693fd92ffa92f59361e25fd32e43bae494` |
+| Sites stored normalized tar SHA-256 | `127678817a8d8a93d363b44e5c5458b5ce822fe2e93eff5c1f21e5ea388ec942` |
+| Sites stored normalized tar size | 1,648,640 bytes, 73 files |
 | Saved version | `appgprj_6adce46e22dc81918dab627af382c76a~appgver_fe6061a73f9c81918b4f1e1ad9a36da9` |
 | Deployment | `appgdep_6aef1a57ee348191b56b45c98f242ae1` |
 | Deployment status | `succeeded`, assistant connector enabled, environment revision `2` |
 | Build | `workspace_v04_sites_1` |
+
+The native stored tar values come from the [version 13 verification receipt](https://github.com/GSGrimoire/gs-pen/issues/27#issuecomment-6765613131). An earlier archive digest had no verified artifact representation or byte count and is omitted here. No byte equality between different archive formats is implied.
 
 - Exact deployed source passed 163 local unit tests, production build, lint, type checks and whitespace checks. The identical reviewed tree passed 82 synthetic desktop and mobile browser tests and the caption research workflow. [Independent review](https://github.com/GSGrimoire/gs-pen/pull/45#pullrequestreview-5812037132) · [Unit and hosted checks](https://github.com/GSGrimoire/gs-pen/actions/runs/42286883343) · [Browser checks](https://github.com/GSGrimoire/gs-pen/actions/runs/42286883629) · [Caption research](https://github.com/GSGrimoire/gs-pen/actions/runs/42286883435). The GitHub connector returned no workflow runs on the merge commit.
 - Signed-in browser verified the version 0.4 Extract screen, reopened an existing TikTok extraction, confirmed that the default Transcript displayed without timestamps and Clip text showed a distinct view, and observed a plain-text download start. The existing assistant content-list operation succeeded.
