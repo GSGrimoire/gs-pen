@@ -164,6 +164,7 @@ const errorText={
   NETWORK_ERROR:"The connection failed.",
   TIMEOUT:"The request took too long.",
   BACKEND_UNAVAILABLE:"Pen could not reach its server.",
+  STORAGE_FAILED:"Pen's storage is unavailable, so the link was not checked.",
   INTERNAL_ERROR:"Something went wrong in Pen."
 };
 function explain(code){return (errorText[code]||"Nothing was found.")+" (Code: "+code+")";}

@@ -18,6 +18,7 @@ const NEXT_STEP = Object.freeze({
   NETWORK_ERROR: 'The connection failed. Try again later.',
   TIMEOUT: 'The request took too long. Try again later.',
   BACKEND_UNAVAILABLE: 'Pen could not reach its server. Check that you are signed in to the Site.',
+  STORAGE_FAILED: 'Pen\'s storage is unavailable, so the link was not checked. Try again later.',
   INTERNAL_ERROR: 'Something went wrong in Pen. Try again later.'
 });
 const FALLBACK = 'Pen could not read this link.';

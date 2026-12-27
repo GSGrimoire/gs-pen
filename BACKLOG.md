@@ -65,6 +65,6 @@ PEN-105 release completed on 25 October 2026. Native mobile app delivery and rea
 ## Claude review follow-ups, 25 October 2026
 - Add retained-record totals and pagination for history/content jobs beyond the latest-50 window, including access to older records for manual deletion.
 - Add a diagnostic created_at index and report storage use/row counts; document the supported Sites D1 size limit from an authoritative runtime source. Retention stays paused; do not silently prune data.
-- Caption rate-budget database errors currently fail open. Assess a separate fix without blocking extraction diagnostics or restoring record deletion.
+- Caption rate-budget database errors now fail closed (503 STORAGE_FAILED, no provider call; #57). Diagnostics failures after budgeting stay non-blocking.
 - The loopback diagnostic file is rewritten in full and unbounded. Assess append/storage strategy separately from hosted storage.
 - Consider accepting additional assistant notifications with 202; no protocol expansion was needed for C1.
