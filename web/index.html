@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GS Pen | Your video workspace</title><meta name="description" content="A private workspace for video captions, post text and useful details.">
+<link rel="icon" href="./favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png"><link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="stylesheet" href="./styles.css"></head>
 <body>
 <div class="shell">
   <aside class="rail" id="workspace-rail"><button id="workspace-close" class="drawer-close" type="button" aria-label="Close menu and history">&gt;</button>
-    <a class="logo" href="#extract" aria-label="GS Pen home"><span class="mark" aria-hidden="true">p<span>.</span></span><span><strong>GS Pen</strong></span></a>
+    <a class="logo" href="#extract" aria-label="GS Pen home"><img class="mark" src="./brand-logo.png" width="40" height="40" alt=""><span><strong>GS Pen</strong></span></a>
         <nav aria-label="Workspace"><a class="nav active" href="#extract" data-view="extract"><span class="nav-icon" aria-hidden="true">↗</span>Extract</a><a class="nav" href="#recent" data-view="recent"><span class="nav-icon" aria-hidden="true">◷</span>Recent<span id="history-count" class="nav-count">0</span></a><a class="nav" href="#create" data-view="create"><span class="nav-icon" aria-hidden="true">✧</span>Create</a><a class="nav" href="#diagnostics" data-view="diagnostics"><span class="nav-icon" aria-hidden="true">⌁</span>Diagnostics</a></nav>
     <section class="rail-history" aria-labelledby="rail-history-title">
       <div class="rail-history-head"><h2 id="rail-history-title">Saved history</h2><a href="#recent" class="text-link">View all</a></div>
@@ -20,7 +21,7 @@
     <section id="extract-view" data-page="extract">
       <div class="page-heading compact"><h1>Extract</h1></div>
       <section id="workspace" class="work-grid"><div class="primary">
-        <section class="panel input-panel"><form id="probe-form"><label for="video-url">TikTok or Facebook link</label><div class="input-row"><input id="video-url" name="videoUrl" type="url" inputmode="url" placeholder="https://" autocomplete="off" spellcheck="false" required maxlength="2048"><button type="submit" id="probe-button">Extract</button></div></form><p id="extraction-status" role="status"></p>
+        <section class="panel input-panel"><form id="probe-form"><label for="video-url">YouTube, TikTok or Facebook link</label><div class="input-row"><input id="video-url" name="videoUrl" type="url" inputmode="url" placeholder="https://" autocomplete="off" spellcheck="false" required maxlength="2048"><button type="submit" id="probe-button">Extract</button></div></form><p id="extraction-status" role="status"></p>
           <p class="save-note"><span id="history-save-status" role="status"></span></p>
         </section>
         <section class="panel results-panel"><div class="panel-head"><h2>Result</h2></div>
@@ -37,7 +38,7 @@
         </section>
       </div></section>
     </section>
-    <section id="recent-view" data-page="recent" hidden><div class="page-heading compact"><h1>Recent</h1></div><section class="panel"><div class="recent-controls"><label for="history-search">Search loaded extractions<input id="history-search" type="search" placeholder="Filter loaded titles, creators, or platforms" maxlength="200"></label><label for="history-platform">Platform<select id="history-platform"><option value="all">All platforms</option><option value="tiktok">TikTok</option><option value="facebook">Facebook</option></select></label><button id="refresh-history" class="outline" type="button">Refresh</button></div><p id="history-status" role="status">Loading saved extractions…</p><div id="history-items" class="history-items"></div><button id="history-more" type="button" class="outline" hidden>Load older extractions</button></section></section>
+    <section id="recent-view" data-page="recent" hidden><div class="page-heading compact"><h1>Recent</h1></div><section class="panel"><div class="recent-controls"><label for="history-search">Search loaded extractions<input id="history-search" type="search" placeholder="Filter loaded titles, creators, or platforms" maxlength="200"></label><label for="history-platform">Platform<select id="history-platform"><option value="all">All platforms</option><option value="tiktok">TikTok</option><option value="facebook">Facebook</option><option value="youtube">YouTube</option></select></label><button id="refresh-history" class="outline" type="button">Refresh</button></div><p id="history-status" role="status">Loading saved extractions…</p><div id="history-items" class="history-items"></div><button id="history-more" type="button" class="outline" hidden>Load older extractions</button></section></section>
     <section id="create-view" data-page="create" hidden>
       <div class="page-heading compact"><h1>Create</h1></div>
       <div class="content-grid"><section class="panel"><h2>1. Prepare a compact brief</h2><p id="creative-cost-note" class="creative-cost-note">Pen makes no AI calls. You paste the brief into ChatGPT or Claude yourself, and that uses your own account.</p><form id="content-form">

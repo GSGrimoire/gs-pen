@@ -26,7 +26,9 @@ const files=new Map([
   ["/content-workflow.mjs","local-dist/content-workflow.mjs"],["/modules/content-workflow.mjs","local-dist/modules/content-workflow.mjs"],["/app.mjs","local-dist/app.mjs"],["/styles.css","local-dist/styles.css"],
   ["/modules/url-classifier.mjs","local-dist/modules/url-classifier.mjs"],
   ["/modules/diagnostics.mjs","local-dist/modules/diagnostics.mjs"],["/modules/extraction-export.mjs","local-dist/modules/extraction-export.mjs"],
-  ["/modules/recovery-guidance.mjs","local-dist/modules/recovery-guidance.mjs"]
+  ["/modules/recovery-guidance.mjs","local-dist/modules/recovery-guidance.mjs"],
+  ["/favicon.ico","local-dist/favicon.ico"],["/favicon-16.png","local-dist/favicon-16.png"],["/favicon-32.png","local-dist/favicon-32.png"],
+  ["/apple-touch-icon.png","local-dist/apple-touch-icon.png"],["/brand-logo.png","local-dist/brand-logo.png"]
 ]);
 let queue=Promise.resolve();
 const now=()=>Date.now();
@@ -76,7 +78,7 @@ export function createLocalTestServer({developmentKey=DEVELOPMENT_KEY}={}){
     if(origin && origin!==((trustedForward?"https://":"http://")+host)){reply(res,403,{code:"AUTH_DENIED"});return;}
     const route=new URL(req.url||"/","http://"+host).pathname;
     if(req.method==="GET" && route==="/api/health"){
-      reply(res,200,{build:"testlab_v1",backend:CODESPACE_MODE?"codespaces_private":"local_only",ownerAuth:CODESPACE_MODE?"github_private_forward_plus_development_key":"not_available",authRequired:!!developmentKey,diagnosticStorage:"local_file",captionAdapter:"tiktok_experimental",centralSiteStorage:false});return;
+      reply(res,200,{build:"testlab_v1",backend:CODESPACE_MODE?"codespaces_private":"local_only",ownerAuth:CODESPACE_MODE?"github_private_forward_plus_development_key":"not_available",authRequired:!!developmentKey,diagnosticStorage:"local_file",captionAdapter:"tiktok_experimental",centralSiteStorage:false,publicContentAdapters:['tiktok','facebook','youtube']});return;
     }
     if(route.startsWith("/api/") && !authorizedKey(req.headers["x-gs-pen-dev-key"],developmentKey)) {reply(res,401,{code:"AUTH_DENIED"});return;}
     if(req.method==="GET" && route==="/api/diagnostics"){
@@ -110,7 +112,7 @@ export function createLocalTestServer({developmentKey=DEVELOPMENT_KEY}={}){
       try {
         const file=path.join(ROOT,files.get(route));
         const bytes=await readFile(file);
-        const type=route.endsWith(".css")?"text/css; charset=utf-8":route.endsWith(".mjs")?"text/javascript; charset=utf-8":"text/html; charset=utf-8";
+        const type=route.endsWith(".css")?"text/css; charset=utf-8":route.endsWith(".mjs")?"text/javascript; charset=utf-8":route.endsWith(".png")?"image/png":route.endsWith(".ico")?"image/x-icon":"text/html; charset=utf-8";
         headers(res,200,type);res.end(bytes);
       } catch {reply(res,404,{code:"NOT_IMPLEMENTED"});}
       return;
