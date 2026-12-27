@@ -38,6 +38,9 @@ test('unexpected provider codes and hostile data never appear verbatim in guidan
   assert.ok(!message.includes('invalid.example'));
   assert.ok(message.length < 500);
 });
+test('storage failure says the link was not checked', () => {
+  assert.match(recoveryGuidance({ok:false,code:'STORAGE_FAILED'}), /storage is unavailable, so the link was not checked/);
+});
 test('rate limit, oversized provider pages, and offline backend have distinct guidance', () => {
   assert.match(recoveryGuidance({ok:false,code:'RATE_LIMITED'}), /Wait a minute/);
   assert.match(recoveryGuidance({ok:false,code:'RESPONSE_TOO_LARGE'}), /too large/);

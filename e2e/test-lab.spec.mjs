@@ -28,6 +28,16 @@ async function stubCaptionResult(page, resultFor) {
   });
 }
 
+test('a storage failure says the link was not checked, not that nothing was found', async ({ page }) => {
+  await page.route('**/api/captions', route => route.fulfill({status: 503, contentType: 'application/json', body: JSON.stringify({ok: false, code: 'STORAGE_FAILED', cues: []})}));
+  await openConnected(page);
+  await page.locator('#video-url').fill(example);
+  await page.locator('#probe-button').click();
+  await expect(page.locator('#tab-panel')).toContainText('storage is unavailable, so the link was not checked');
+  await expect(page.locator('#tab-panel')).not.toContainText('Nothing was found');
+  await expect(page.locator('#recovery-guidance')).toContainText('Try again later');
+});
+
 test('home page exposes private research status, actual backend and four separate tabs', async ({ page }) => {
   await openConnected(page);
   await expect(page.getByRole('heading', { name: 'Extract', level: 1 })).toBeVisible();
